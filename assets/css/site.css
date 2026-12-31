@@ -478,3 +478,9 @@ a:hover{color:var(--white)}
 .policy li{margin-bottom:.55rem}
 
 @media (max-width:767px){ .stats .stat{padding:1rem 1rem 1rem 0} .stats .stat:nth-child(even){padding:1rem 0 1rem 1rem} .stats .stat:nth-child(-n+2){border-top:0} }
+
+/* Book page */
+.book-art{display:block; width:100%; height:auto; border-radius:var(--radius-lg); box-shadow:var(--shadow)}
+.authors-photo{display:block; width:100%; height:auto; border-radius:var(--radius-lg); box-shadow:var(--shadow-soft); margin-top:1.5rem}
+.panel-white p{line-height:1.7}
+.band-sky .panel-white{color:var(--on-light)}

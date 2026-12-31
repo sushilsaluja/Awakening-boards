@@ -321,7 +321,7 @@ a:hover{color:var(--white)}
 .gallery figure:hover img, .gallery figure:focus-visible img{transform:scale(1.06)}
 .gallery figure:hover figcaption, .gallery figure:focus-visible figcaption{transform:none}
 .gallery figure:focus-visible{outline:3px solid var(--pink); outline-offset:3px}
-.gallery figure.is-hidden{display:none}
+html:not(.no-js) .gallery:not(.expanded) figure:nth-child(n+13){display:none}
 @media (hover:none){ .gallery figcaption{transform:none} }
 @media (max-width:991px){ .gallery{grid-template-columns:repeat(3, 1fr)} }
 @media (max-width:575px){ .gallery{grid-template-columns:repeat(2, 1fr); grid-auto-rows:160px} .gallery figure.wide{grid-column:span 2} }
@@ -484,3 +484,10 @@ a:hover{color:var(--white)}
 .authors-photo{display:block; width:100%; height:auto; border-radius:var(--radius-lg); box-shadow:var(--shadow-soft); margin-top:1.5rem}
 .panel-white p{line-height:1.7}
 .band-sky .panel-white{color:var(--on-light)}
+
+/* Shorter page on phones */
+@media (max-width:767px){
+  html:not(.no-js) .gallery:not(.expanded) figure:nth-child(n+7){display:none}
+  html:not(.no-js) .gallery:not(.expanded) figure:nth-child(6){grid-column:span 2}
+  html:not(.no-js) #newsList:not(.expanded) > :nth-child(n+5){display:none}
+}

@@ -678,7 +678,7 @@
                   <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 10h12M11 5l5 5-5 5"/></svg></button>
                 <p class="form-note mt-3 mb-0">Your message is sent to Sushil by email using FormSubmit, an outside form service. See the <a href="privacy_policy.html">privacy policy</a> for how your details are used.</p>
                 <p class="form-fallback mt-3 mb-0" id="formSent" role="status" tabindex="-1" hidden><strong>Thank you, your message has been sent.</strong> Sushil will respond as quickly as he can.</p>
-                <p class="form-fallback mt-3 mb-0" id="formFallback" role="alert" hidden><strong>Sorry, your message wasn’t sent.</strong> <span id="failReason">Please try again,</span> or email <a href="mailto:sushil@sushilsaluja.com">sushil@sushilsaluja.com</a> or call <a href="tel:+447785390165">07785 390165</a>. Your message is still in the form above.</p>
+                <p class="form-fallback mt-3 mb-0" id="formFallback" role="alert" hidden><strong>Sorry, your message wasn’t sent.</strong> <span id="failReason">Please try again,</span> or email <a href="mailto:sushil@sushilsaluja.com">sushil@sushilsaluja.com</a> or call <a href="tel:+447785390165">07785 390165</a>. Your message is still in the form above. <span class="d-block form-note mt-2" id="failDetail"></span></p>
               </div>
             </div>
           </form>
@@ -852,6 +852,8 @@
       console.error('Contact form:', err);
       document.getElementById('failReason').textContent = /activat/i.test(err.message)
         ? 'This form is still waiting to be activated. Please try again later,' : 'Please try again,';
+      document.getElementById('failDetail').textContent = 'Reason: ' + (err instanceof TypeError
+        ? 'this browser could not connect to FormSubmit.' : 'FormSubmit replied "' + err.message + '"');
       failNote.hidden = false;
     }).then(function () {
       sendBtn.disabled = false; sendBtn.innerHTML = label;

@@ -661,11 +661,11 @@
             <div class="row g-3">
               <div class="col-md-6">
                 <label class="form-label" for="name">Name</label>
-                <input class="form-control" id="name" name="name" type="text" placeholder="Your name" required>
+                <input class="form-control" id="name" name="name" type="text" placeholder="Your name" autocomplete="name" maxlength="100" required>
               </div>
               <div class="col-md-6">
                 <label class="form-label" for="email">Email</label>
-                <input class="form-control" id="email" name="email" type="email" placeholder="you@example.com" required>
+                <input class="form-control" id="email" name="email" type="email" placeholder="you@example.com" autocomplete="email" maxlength="200" required>
               </div>
               <div class="col-12">
                 <label class="form-label" for="topic">Topic</label>
@@ -680,13 +680,16 @@
               </div>
               <div class="col-12">
                 <label class="form-label" for="message">Message</label>
-                <textarea class="form-control" id="message" name="message" rows="6" placeholder="What should I know?" required></textarea>
+                <textarea class="form-control" id="message" name="message" rows="4" maxlength="500" placeholder="A short message is perfect" aria-describedby="msgCount" required></textarea>
+                <div class="form-note text-end mt-1" id="msgCount">500 characters left</div>
+                <input type="text" name="_honey" class="d-none" tabindex="-1" autocomplete="off" aria-hidden="true">
               </div>
               <div class="col-12">
-                <button class="btn btn-red w-100" type="submit">Send message
+                <button class="btn btn-red w-100" type="submit" id="sendBtn">Send message
                   <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 10h12M11 5l5 5-5 5"/></svg></button>
-                <p class="form-note mt-3 mb-0">This opens your email app with your message ready to send to sushil@sushilsaluja.com. See the <a href="privacy_policy.html">privacy policy</a> for how your details are used.</p>
-                <p class="form-fallback mt-3 mb-0" id="formFallback" role="status" hidden>If your email app didn’t open, please email <a href="mailto:sushil@sushilsaluja.com">sushil@sushilsaluja.com</a> or call <a href="tel:+447785390165">07785 390165</a>. Your message is still in the form above, so you can copy it.</p>
+                <p class="form-note mt-3 mb-0">Your message is sent to Sushil by email using FormSubmit, an outside form service. See the <a href="privacy_policy.html">privacy policy</a> for how your details are used.</p>
+                <p class="form-fallback mt-3 mb-0" id="formSent" role="status" tabindex="-1" hidden><strong>Thank you, your message has been sent.</strong> Sushil will respond as quickly as he can.</p>
+                <p class="form-fallback mt-3 mb-0" id="formFallback" role="alert" hidden><strong>Sorry, your message wasn’t sent.</strong> Please try again, or email <a href="mailto:sushil@sushilsaluja.com">sushil@sushilsaluja.com</a> or call <a href="tel:+447785390165">07785 390165</a>. Your message is still in the form above.</p>
               </div>
             </div>
           </form>
@@ -821,16 +824,47 @@
     if (e.key === 'ArrowRight') show(current + 1);
   });
 
-  // Contact form: open the visitor's email app with the message filled in
+  // Contact form: sent by email through FormSubmit
   var form = document.getElementById('contactForm');
+  var sendBtn = document.getElementById('sendBtn');
+  var sentNote = document.getElementById('formSent');
+  var failNote = document.getElementById('formFallback');
+  var count = document.getElementById('msgCount');
+  var message = form.elements.message;
+  function updateCount() {
+    var left = message.maxLength - message.value.length;
+    count.textContent = left + (left === 1 ? ' character left' : ' characters left');
+  }
+  message.addEventListener('input', updateCount);
+  updateCount();
   form.addEventListener('submit', function (e) {
     e.preventDefault();
+    sentNote.hidden = true; failNote.hidden = true;
+    if (!message.value.trim()) message.value = '';
     if (!form.checkValidity()) { form.classList.add('was-validated'); return; }
     var f = form.elements;
-    var subject = f.topic.value + ' — message from ' + f.name.value;
-    var body = f.message.value + '\n\n' + f.name.value + '\n' + f.email.value;
-    window.location.href = 'mailto:sushil@sushilsaluja.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
-    document.getElementById('formFallback').hidden = false;
+    var label = sendBtn.innerHTML;
+    sendBtn.disabled = true; sendBtn.textContent = 'Sending…';
+    fetch('https://formsubmit.co/ajax/sushil@sushilsaluja.com', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({
+        name: f.name.value, email: f.email.value, topic: f.topic.value, message: message.value,
+        _subject: 'Website message: ' + f.topic.value, _template: 'table', _honey: f._honey.value
+      })
+    }).then(function (res) {
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return res.json();
+    }).then(function (data) {
+      if (String(data.success) !== 'true') throw new Error(data.message || 'Not sent');
+      form.reset(); form.classList.remove('was-validated'); updateCount();
+      sentNote.hidden = false; sentNote.focus();
+    }).catch(function (err) {
+      console.error('Contact form:', err);
+      failNote.hidden = false;
+    }).then(function () {
+      sendBtn.disabled = false; sendBtn.innerHTML = label;
+    });
   });
 })();
 </script>

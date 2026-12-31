@@ -488,7 +488,6 @@ html:not(.no-js) .gallery:not(.expanded) figure:nth-child(n+13){display:none}
 /* Shorter page on phones */
 @media (max-width:767px){
   html:not(.no-js) .gallery:not(.expanded) figure:nth-child(n+7){display:none}
-  html:not(.no-js) .gallery:not(.expanded) figure:nth-child(6){grid-column:span 2}
   html:not(.no-js) #newsList:not(.expanded) > :nth-child(n+5){display:none}
 }
 
@@ -506,3 +505,4 @@ html:not(.no-js) #newsList:not(.expanded) > :nth-child(n+9){display:none}
 }
 .band-sky .newsletter .btn-ghost{color:var(--white); border-color:rgba(255,255,255,.6)}
 .band-sky .newsletter .btn-ghost:hover{color:var(--ink); background:var(--white)}
+@media (min-width:768px) and (max-width:991px){ html:not(.no-js) .gallery:not(.expanded) figure:nth-child(n+12){display:none} }

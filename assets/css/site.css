@@ -506,3 +506,23 @@ html:not(.no-js) #newsList:not(.expanded) > :nth-child(n+9){display:none}
 .band-sky .newsletter .btn-ghost{color:var(--white); border-color:rgba(255,255,255,.6)}
 .band-sky .newsletter .btn-ghost:hover{color:var(--ink); background:var(--white)}
 @media (min-width:768px) and (max-width:991px){ html:not(.no-js) .gallery:not(.expanded) figure:nth-child(n+12){display:none} }
+
+/* City of London: newcomer box and diary */
+.newcomer{display:flex; flex-direction:column; align-items:flex-start; justify-content:center}
+.newcomer h3{font-size:2rem}
+.newcomer p{font-size:1.08rem; line-height:1.65; margin-bottom:1.5rem}
+.gov-panel .diary{list-style:none; margin:0; padding:0}
+.gov-panel .diary li{display:flex; gap:1.1rem; align-items:center; margin:0; padding:.85rem 0; border-top:1px solid var(--line-dark)}
+.gov-panel .diary li:first-child{border-top:0; padding-top:0}
+.gov-panel .diary li:last-child{padding-bottom:0}
+.diary .cal{flex:none; width:84px; text-align:center; border-radius:10px; overflow:hidden; background:var(--white)}
+.diary .cal span{display:block; background:var(--red); color:var(--white); font-size:.7rem; font-weight:800; letter-spacing:.06em; text-transform:uppercase; padding:.25rem 0}
+.diary .cal strong{display:block; font-family:var(--serif); font-weight:600; font-size:1.35rem; line-height:1; color:var(--ink); padding:.45rem 0 .5rem}
+.diary h4{font-size:1.02rem; font-weight:700; margin:0 0 .15rem; color:var(--white)}
+.diary p{margin:0; font-size:.93rem; line-height:1.5; color:var(--on-dark-muted)}
+.ward-club{background:var(--sky); border-radius:var(--radius-lg); padding:2.25rem 2.5rem; display:flex; gap:2.5rem; align-items:center; justify-content:space-between; box-shadow:var(--shadow)}
+.ward-club .eyebrow{color:var(--red)}
+.ward-club h3{font-family:var(--serif); font-weight:600; font-size:1.6rem; color:var(--ink); margin:.6rem 0 .6rem}
+.ward-club p{margin:0; max-width:46rem; line-height:1.7; color:var(--on-light)}
+.ward-club .btn{flex:none}
+@media (max-width:991px){ .ward-club{flex-direction:column; align-items:flex-start; gap:1.5rem; padding:1.75rem} }

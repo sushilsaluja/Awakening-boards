@@ -484,9 +484,3 @@ a:hover{color:var(--white)}
 .authors-photo{display:block; width:100%; height:auto; border-radius:var(--radius-lg); box-shadow:var(--shadow-soft); margin-top:1.5rem}
 .panel-white p{line-height:1.7}
 .band-sky .panel-white{color:var(--on-light)}
-
-/* Fit the longer menu on smaller laptops */
-@media (min-width:1200px) and (max-width:1399px){
-  .site-nav .nav-link{font-size:.88rem; padding:.5rem .55rem !important}
-  .site-nav .nav-link::after{left:.55rem; right:.55rem}
-}

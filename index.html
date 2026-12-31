@@ -668,17 +668,6 @@
                 <input class="form-control" id="email" name="email" type="email" placeholder="you@example.com" autocomplete="email" maxlength="200" required>
               </div>
               <div class="col-12">
-                <label class="form-label" for="topic">Topic</label>
-                <select class="form-select" id="topic" name="topic">
-                  <option>Report a local issue</option>
-                  <option>Invite Sushil to meet</option>
-                  <option>Business / SME support</option>
-                  <option>Talent and placements</option>
-                  <option>Press / speaking</option>
-                  <option>Other</option>
-                </select>
-              </div>
-              <div class="col-12">
                 <label class="form-label" for="message">Message</label>
                 <textarea class="form-control" id="message" name="message" rows="4" maxlength="500" placeholder="A short message is perfect" aria-describedby="msgCount" required></textarea>
                 <div class="form-note text-end mt-1" id="msgCount">500 characters left</div>
@@ -689,7 +678,7 @@
                   <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 10h12M11 5l5 5-5 5"/></svg></button>
                 <p class="form-note mt-3 mb-0">Your message is sent to Sushil by email using FormSubmit, an outside form service. See the <a href="privacy_policy.html">privacy policy</a> for how your details are used.</p>
                 <p class="form-fallback mt-3 mb-0" id="formSent" role="status" tabindex="-1" hidden><strong>Thank you, your message has been sent.</strong> Sushil will respond as quickly as he can.</p>
-                <p class="form-fallback mt-3 mb-0" id="formFallback" role="alert" hidden><strong>Sorry, your message wasn’t sent.</strong> Please try again, or email <a href="mailto:sushil@sushilsaluja.com">sushil@sushilsaluja.com</a> or call <a href="tel:+447785390165">07785 390165</a>. Your message is still in the form above.</p>
+                <p class="form-fallback mt-3 mb-0" id="formFallback" role="alert" hidden><strong>Sorry, your message wasn’t sent.</strong> <span id="failReason">Please try again,</span> or email <a href="mailto:sushil@sushilsaluja.com">sushil@sushilsaluja.com</a> or call <a href="tel:+447785390165">07785 390165</a>. Your message is still in the form above.</p>
               </div>
             </div>
           </form>
@@ -849,8 +838,8 @@
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
       body: JSON.stringify({
-        name: f.name.value, email: f.email.value, topic: f.topic.value, message: message.value,
-        _subject: 'Website message: ' + f.topic.value, _template: 'table', _honey: f._honey.value
+        name: f.name.value, email: f.email.value, message: message.value,
+        _subject: 'Website message from ' + f.name.value, _template: 'table', _honey: f._honey.value
       })
     }).then(function (res) {
       if (!res.ok) throw new Error('HTTP ' + res.status);
@@ -861,6 +850,8 @@
       sentNote.hidden = false; sentNote.focus();
     }).catch(function (err) {
       console.error('Contact form:', err);
+      document.getElementById('failReason').textContent = /activat/i.test(err.message)
+        ? 'This form is still waiting to be activated. Please try again later,' : 'Please try again,';
       failNote.hidden = false;
     }).then(function () {
       sendBtn.disabled = false; sendBtn.innerHTML = label;
